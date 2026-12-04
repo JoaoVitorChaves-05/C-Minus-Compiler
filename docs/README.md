@@ -50,6 +50,7 @@ registrar erros.
 | [`include/tokens.h`](../include/tokens.h) | Interface do scanner usada pelo restante do compilador. |
 | [`Makefile`](../Makefile) | Geração do parser/scanner e compilação do executável. |
 | [`tests/`](../tests/) | Programas C- de regressão, válidos e inválidos. |
+| [`guia-estudo-arguicao.md`](guia-estudo-arguicao.md) | Perguntas e respostas para a arguição dos módulos. |
 | `build/` | Arquivos gerados pelo Bison e Flex. |
 
 ## 3. Compilar e executar
