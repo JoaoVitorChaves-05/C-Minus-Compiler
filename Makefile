@@ -1,5 +1,5 @@
 CC = gcc
-CFLAGS = -std=c11 -Wall -Wextra -Iinclude -Ibuild
+CFLAGS = -std=c11 -Wall -Wextra -include io.h -Disatty=_isatty -Iinclude -Ibuild
 FLEX = flex
 BISON = bison
 
