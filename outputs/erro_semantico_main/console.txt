@@ -1,0 +1,1 @@
+﻿ERRO SEMANTICO: identificador 'main' LINHA: 1

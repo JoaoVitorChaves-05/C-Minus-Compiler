@@ -1,0 +1,43 @@
+﻿=== TABELA DE SIMBOLOS ===
+Escopo: global
+  input : funcao, tipo int, parametros ()
+  main : funcao, tipo void, parametros (), linha 1
+  output : funcao, tipo void, parametros (int)
+Escopo: main
+  inner : variavel, tipo int, linha 4
+  outer : variavel, tipo int, linha 3
+=== ARVORE SINTATICA ABSTRATA (AST) ===
+Program
+`-- FunDecl: void main (linha 1)
+    `-- CompoundStmt (linha 2)
+        |-- VarDecl: int outer (linha 3)
+        |-- VarDecl: int inner (linha 4)
+        `-- IfStmt (linha 6)
+            |-- Id: outer (linha 6)
+            `-- IfStmt (linha 7)
+                |-- Id: inner (linha 7)
+                |-- ExprStmt (linha 8)
+                |   `-- Assign (=) (linha 8)
+                |       |-- Id: outer (linha 8)
+                |       `-- Const: 1 (linha 8)
+                `-- ExprStmt (linha 10)
+                    `-- Assign (=) (linha 10)
+                        |-- Id: outer (linha 10)
+                        `-- Const: 2 (linha 10)
+
+=== CODIGO INTERMEDIARIO (QUADRUPLAS) ===
+(FUN, void, main, -)
+(ALLOC, outer, main, -)
+(ALLOC, inner, main, -)
+(IFF, outer, -, L0)
+(IFF, inner, -, L1)
+(=, 1, -, outer)
+(GOTO, L2, -, -)
+(LAB, L1, -, -)
+(=, 2, -, outer)
+(LAB, L2, -, -)
+(LAB, L0, -, -)
+(END, main, -, -)
+(HALT, -, -, -)
+
+Arquivo 'ast.dot' gerado com sucesso.

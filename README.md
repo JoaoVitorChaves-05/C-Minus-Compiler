@@ -118,6 +118,21 @@ Para verificar escopos, chamadas de função e análise semântica:
 .\cmenos.exe .\tests\erro_semantico_main.cm
 ```
 
+Para compilar o projeto e executar todos os casos da pasta `tests`:
+
+```powershell
+.\tests\run_tests.ps1
+```
+
+O script considera que os arquivos cujo nome começa com `erro_` devem terminar
+com erro; os demais devem ser compilados com sucesso. Para cada caso, ele salva
+a saída do compilador em `outputs/<teste>/console.txt` e, quando gerado, o
+`ast.dot` em `outputs/<teste>/ast.dot`.
+
+Os casos também exercitam parâmetros vetoriais, precedência aritmética,
+operadores relacionais, comentários, sentenças vazias e erros semânticos de
+argumentos, retornos, declarações, condições e indexação.
+
 ## Tokens reconhecidos
 
 - Palavras-chave: `else`, `if`, `int`, `return`, `void`, `while`;

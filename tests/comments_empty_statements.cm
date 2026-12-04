@@ -1,0 +1,14 @@
+/* A multiline comment before the first declaration.
+   The scanner should ignore its contents. */
+void noarguments(void)
+{
+    ;
+    return;
+}
+
+void main(void)
+{
+    /* Comments may also appear between statements. */
+    noarguments();
+    ;
+}

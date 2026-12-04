@@ -1,0 +1,4 @@
+﻿ERRO SINTATICO: token inesperado ''ID'', esperado ''SEMI'' LINHA: 4
+ERRO SINTATICO: token inesperado ''SEMI'', esperado ''ID'' LINHA: 6
+ERRO SINTATICO: token inesperado ''SEMI'', esperado ''ID'' LINHA: 7
+Compilacao encerrada devido a erros sintaticos.

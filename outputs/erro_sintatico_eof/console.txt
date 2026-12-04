@@ -1,0 +1,2 @@
+﻿ERRO SINTATICO: token inesperado ''end of file'', esperado ''desconhecido'' LINHA: 3
+Compilacao encerrada devido a erros sintaticos.

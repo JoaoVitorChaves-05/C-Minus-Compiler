@@ -1,0 +1,2 @@
+﻿ERRO SEMANTICO: identificador 'output' LINHA: 3
+ERRO SEMANTICO: identificador 'output' LINHA: 6

@@ -1,0 +1,14 @@
+int missingvalue(void)
+{
+    return;
+}
+
+void returnsvalue(void)
+{
+    return 1;
+}
+
+void main(void)
+{
+    returnsvalue();
+}

@@ -1,0 +1,108 @@
+﻿=== TABELA DE SIMBOLOS ===
+Escopo: global
+  input : funcao, tipo int, parametros ()
+  main : funcao, tipo void, parametros (), linha 15
+  output : funcao, tipo void, parametros (int)
+  sum : funcao, tipo int, parametros (int[], int), linha 1
+Escopo: sum
+  index : variavel, tipo int, linha 3
+  length : parametro, tipo int, linha 1
+  result : variavel, tipo int, linha 4
+  values : parametro vetor, tipo int, linha 1
+Escopo: sum::block1
+Escopo: main
+  numbers : vetor, tipo int, tamanho 3, linha 17
+=== ARVORE SINTATICA ABSTRATA (AST) ===
+Program
+|-- FunDecl: int sum (linha 1)
+|   |-- ParamArray: int values[]
+|   |-- Param: int length
+|   `-- CompoundStmt (linha 2)
+|       |-- VarDecl: int index (linha 3)
+|       |-- VarDecl: int result (linha 4)
+|       |-- ExprStmt (linha 6)
+|       |   `-- Assign (=) (linha 6)
+|       |       |-- Id: index (linha 6)
+|       |       `-- Const: 0 (linha 6)
+|       |-- ExprStmt (linha 7)
+|       |   `-- Assign (=) (linha 7)
+|       |       |-- Id: result (linha 7)
+|       |       `-- Const: 0 (linha 7)
+|       |-- WhileStmt (linha 8)
+|       |   |-- Op: < (linha 8)
+|       |   |   |-- Id: index (linha 8)
+|       |   |   `-- Id: length (linha 8)
+|       |   `-- CompoundStmt (linha 8)
+|       |       |-- ExprStmt (linha 9)
+|       |       |   `-- Assign (=) (linha 9)
+|       |       |       |-- Id: result (linha 9)
+|       |       |       `-- Op: + (linha 9)
+|       |       |           |-- Id: result (linha 9)
+|       |       |           `-- ArrayAccess: values (linha 9)
+|       |       |               `-- Id: index (linha 9)
+|       |       `-- ExprStmt (linha 10)
+|       |           `-- Assign (=) (linha 10)
+|       |               |-- Id: index (linha 10)
+|       |               `-- Op: + (linha 10)
+|       |                   |-- Id: index (linha 10)
+|       |                   `-- Const: 1 (linha 10)
+|       `-- ReturnStmt (linha 12)
+|           `-- Id: result (linha 12)
+`-- FunDecl: void main (linha 15)
+    `-- CompoundStmt (linha 16)
+        |-- ArrayDecl: int numbers[3] (linha 17)
+        |-- ExprStmt (linha 19)
+        |   `-- Assign (=) (linha 19)
+        |       |-- ArrayAccess: numbers (linha 19)
+        |       |   `-- Const: 0 (linha 19)
+        |       `-- Const: 1 (linha 19)
+        |-- ExprStmt (linha 20)
+        |   `-- Assign (=) (linha 20)
+        |       |-- ArrayAccess: numbers (linha 20)
+        |       |   `-- Const: 1 (linha 20)
+        |       `-- Const: 2 (linha 20)
+        |-- ExprStmt (linha 21)
+        |   `-- Assign (=) (linha 21)
+        |       |-- ArrayAccess: numbers (linha 21)
+        |       |   `-- Const: 2 (linha 21)
+        |       `-- Const: 3 (linha 21)
+        `-- ExprStmt (linha 22)
+            `-- Call: output (linha 22)
+                `-- Call: sum (linha 22)
+                    |-- Id: numbers (linha 22)
+                    `-- Const: 3 (linha 22)
+
+=== CODIGO INTERMEDIARIO (QUADRUPLAS) ===
+(FUN, int, sum, -)
+(ARG, int, values, sum)
+(ARG, int, length, sum)
+(ALLOC, index, sum, -)
+(ALLOC, result, sum, -)
+(=, 0, -, index)
+(=, 0, -, result)
+(LAB, L0, -, -)
+(<, index, length, $t0)
+(IFF, $t0, -, L1)
+([], values, index, $t1)
+(+, result, $t1, $t2)
+(=, $t2, -, result)
+(+, index, 1, $t3)
+(=, $t3, -, index)
+(GOTO, L0, -, -)
+(LAB, L1, -, -)
+(RET, result, -, -)
+(END, sum, -, -)
+(FUN, void, main, -)
+(ALLOC_ARRAY, numbers, 3, main)
+([]=, numbers, 0, 1)
+([]=, numbers, 1, 2)
+([]=, numbers, 2, 3)
+(PARAM, numbers, -, -)
+(PARAM, 3, -, -)
+(CALL, sum, 2, $t4)
+(PARAM, $t4, -, -)
+(CALL, output, 1, -)
+(END, main, -, -)
+(HALT, -, -, -)
+
+Arquivo 'ast.dot' gerado com sucesso.

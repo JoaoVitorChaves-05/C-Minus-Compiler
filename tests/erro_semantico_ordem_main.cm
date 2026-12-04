@@ -1,0 +1,8 @@
+void main(void)
+{
+}
+
+int declaredaftermain(void)
+{
+    return 0;
+}

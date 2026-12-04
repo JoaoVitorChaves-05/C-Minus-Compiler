@@ -1,0 +1,8 @@
+void main(void)
+{
+    if (output(1))
+        ;
+
+    while (output(0))
+        ;
+}

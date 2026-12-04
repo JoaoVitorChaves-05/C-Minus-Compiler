@@ -1,0 +1,59 @@
+﻿=== TABELA DE SIMBOLOS ===
+Escopo: global
+  first : funcao, tipo int, parametros (), linha 8
+  input : funcao, tipo int, parametros ()
+  later : funcao, tipo int, parametros (), linha 3
+  main : funcao, tipo void, parametros (), linha 13
+  output : funcao, tipo void, parametros (int)
+  value : variavel, tipo int, linha 1
+Escopo: later
+Escopo: first
+Escopo: main
+  value : variavel, tipo int, linha 15
+Escopo: main::block1
+  value : variavel, tipo int, linha 17
+=== ARVORE SINTATICA ABSTRATA (AST) ===
+Program
+|-- VarDecl: int value (linha 1)
+|-- FunDecl: int later (linha 3)
+|   `-- CompoundStmt (linha 4)
+|       `-- ReturnStmt (linha 5)
+|           `-- Const: 1 (linha 5)
+|-- FunDecl: int first (linha 8)
+|   `-- CompoundStmt (linha 9)
+|       `-- ReturnStmt (linha 10)
+|           `-- Call: later (linha 10)
+`-- FunDecl: void main (linha 13)
+    `-- CompoundStmt (linha 14)
+        |-- VarDecl: int value (linha 15)
+        |-- CompoundStmt (linha 16)
+        |   |-- VarDecl: int value (linha 17)
+        |   `-- ExprStmt (linha 18)
+        |       `-- Assign (=) (linha 18)
+        |           |-- Id: value (linha 18)
+        |           `-- Call: first (linha 18)
+        `-- ExprStmt (linha 20)
+            `-- Assign (=) (linha 20)
+                |-- Id: value (linha 20)
+                `-- Call: first (linha 20)
+
+=== CODIGO INTERMEDIARIO (QUADRUPLAS) ===
+(ALLOC, value, global, -)
+(FUN, int, later, -)
+(RET, 1, -, -)
+(END, later, -, -)
+(FUN, int, first, -)
+(CALL, later, 0, $t0)
+(RET, $t0, -, -)
+(END, first, -, -)
+(FUN, void, main, -)
+(ALLOC, value, main, -)
+(ALLOC, value, main, -)
+(CALL, first, 0, $t1)
+(=, $t1, -, value)
+(CALL, first, 0, $t2)
+(=, $t2, -, value)
+(END, main, -, -)
+(HALT, -, -, -)
+
+Arquivo 'ast.dot' gerado com sucesso.

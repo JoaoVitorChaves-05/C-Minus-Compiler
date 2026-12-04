@@ -1,0 +1,7 @@
+void globalvalue;
+int emptyarray[0];
+
+void main(void)
+{
+    void localvalue;
+}

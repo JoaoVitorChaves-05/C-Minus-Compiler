@@ -1,0 +1,2 @@
+﻿ERRO SEMANTICO: identificador 'values' LINHA: 10
+ERRO SEMANTICO: identificador 'identity' LINHA: 11

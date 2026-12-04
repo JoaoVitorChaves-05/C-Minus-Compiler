@@ -1,0 +1,6 @@
+void main(void)
+{
+    int scalar;
+
+    scalar[0] = 1;
+}

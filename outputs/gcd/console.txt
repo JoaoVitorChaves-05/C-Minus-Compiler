@@ -1,0 +1,86 @@
+﻿=== TABELA DE SIMBOLOS ===
+Escopo: global
+  gcd : funcao, tipo int, parametros (int, int), linha 1
+  input : funcao, tipo int, parametros ()
+  main : funcao, tipo void, parametros (), linha 7
+  output : funcao, tipo void, parametros (int)
+Escopo: gcd
+  u : parametro, tipo int, linha 1
+  v : parametro, tipo int, linha 1
+Escopo: main
+  x : variavel, tipo int, linha 9
+  y : variavel, tipo int, linha 9
+=== ARVORE SINTATICA ABSTRATA (AST) ===
+Program
+|-- FunDecl: int gcd (linha 1)
+|   |-- Param: int u
+|   |-- Param: int v
+|   `-- CompoundStmt (linha 2)
+|       `-- IfStmt (linha 3)
+|           |-- Op: == (linha 3)
+|           |   |-- Id: v (linha 3)
+|           |   `-- Const: 0 (linha 3)
+|           |-- ReturnStmt (linha 3)
+|           |   `-- Id: u (linha 3)
+|           `-- ReturnStmt (linha 4)
+|               `-- Call: gcd (linha 4)
+|                   |-- Id: v (linha 4)
+|                   `-- Op: - (linha 4)
+|                       |-- Id: u (linha 4)
+|                       `-- Op: * (linha 4)
+|                           |-- Op: / (linha 4)
+|                           |   |-- Id: u (linha 4)
+|                           |   `-- Id: v (linha 4)
+|                           `-- Id: v (linha 4)
+`-- FunDecl: void main (linha 7)
+    `-- CompoundStmt (linha 8)
+        |-- VarDecl: int x (linha 9)
+        |-- VarDecl: int y (linha 9)
+        |-- ExprStmt (linha 10)
+        |   `-- Assign (=) (linha 10)
+        |       |-- Id: x (linha 10)
+        |       `-- Call: input (linha 10)
+        |-- ExprStmt (linha 10)
+        |   `-- Assign (=) (linha 10)
+        |       |-- Id: y (linha 10)
+        |       `-- Call: input (linha 10)
+        `-- ExprStmt (linha 11)
+            `-- Call: output (linha 11)
+                `-- Call: gcd (linha 11)
+                    |-- Id: x (linha 11)
+                    `-- Id: y (linha 11)
+
+=== CODIGO INTERMEDIARIO (QUADRUPLAS) ===
+(FUN, int, gcd, -)
+(ARG, int, u, gcd)
+(ARG, int, v, gcd)
+(==, v, 0, $t0)
+(IFF, $t0, -, L0)
+(RET, u, -, -)
+(GOTO, L1, -, -)
+(LAB, L0, -, -)
+(/, u, v, $t1)
+(*, $t1, v, $t2)
+(-, u, $t2, $t3)
+(PARAM, v, -, -)
+(PARAM, $t3, -, -)
+(CALL, gcd, 2, $t4)
+(RET, $t4, -, -)
+(LAB, L1, -, -)
+(END, gcd, -, -)
+(FUN, void, main, -)
+(ALLOC, x, main, -)
+(ALLOC, y, main, -)
+(CALL, input, 0, $t5)
+(=, $t5, -, x)
+(CALL, input, 0, $t6)
+(=, $t6, -, y)
+(PARAM, x, -, -)
+(PARAM, y, -, -)
+(CALL, gcd, 2, $t7)
+(PARAM, $t7, -, -)
+(CALL, output, 1, -)
+(END, main, -, -)
+(HALT, -, -, -)
+
+Arquivo 'ast.dot' gerado com sucesso.

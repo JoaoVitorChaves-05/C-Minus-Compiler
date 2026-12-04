@@ -1,0 +1,12 @@
+int identity(int value)
+{
+    return value;
+}
+
+void main(void)
+{
+    int values[2];
+
+    output(identity(values));
+    output(identity());
+}
